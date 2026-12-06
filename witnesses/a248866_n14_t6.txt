@@ -1,0 +1,16 @@
+# OEIS A248866 centrally-symmetric witness n=14 min_2area=6
+n=14
+0 0
+13 13
+0 7
+13 6
+1 5
+12 8
+1 12
+12 1
+4 13
+9 0
+6 1
+7 12
+6 9
+7 4

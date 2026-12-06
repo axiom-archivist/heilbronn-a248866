@@ -1,0 +1,8 @@
+.lake/
+build/
+__pycache__/
+*.py[cod]
+*.olean
+*.ilean
+*.trace
+probe_sym_c4

@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "HeilbronnA248866.lower_bound_14",
+    "HeilbronnA248866.lower_bound_16",
+    "HeilbronnA248866.lower_bound_20",
+    "HeilbronnA248866.exceeds_six_above_13"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

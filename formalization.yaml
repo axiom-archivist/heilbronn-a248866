@@ -1,0 +1,133 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Explicit Lower Bounds for the Discrete Heilbronn Triangle Problem (OEIS A248866)"
+  description: >-
+    Zero-Mathlib Lean 4 kernel-verified explicit lower bounds for OEIS A248866,
+    the discrete Heilbronn triangle problem on the n x n integer lattice
+    {0, ..., n-1}^2: a(14) >= 6, a(16) >= 8, and a(20) >= 7 (where a(n) denotes
+    twice the maximal minimum triangle area among n distinct lattice points).
+    Prior OEIS terms stop at a(13), with a(3..13) = 4, 9, 6, 6, 5, 6, 5, 6, 6, 6, 6
+    (frozen since March 2015). In particular, a(16) >= 8 is realized by the
+    4-fold rotationally symmetric projected 4-cube
+    (0,1) + {0,1}(5,-1) + {0,1}(1,5) + {0,1}(9,0) + {0,1}(0,9) and refutes the
+    narrow reading a(n) in {5, 6} for all n >= 5 of the OEIS comment conjecture.
+  authors:
+    - "Yassir Essai"
+  license: "MIT"
+  responsible_maintainers:
+    - "Yassir Essai"
+
+classification:
+  arxiv: ["math.CO", "math.MG"]
+  msc2020: ["52C10", "11H06"]
+
+sources:
+  - title: >-
+      Explicit symmetric lattice witnesses proving a(14) >= 6, a(16) >= 8,
+      and a(20) >= 7 for OEIS A248866
+    type: original-proof
+    relationship: other
+  - title: "OEIS A248866: Discrete Heilbronn Triangle Problem"
+    authors:
+      - "Gordon Hamilton"
+    contributors:
+      - name: "Hiroaki Yamanouchi"
+        role: "corrected a(5), a(7), a(9) and computed a(10)-a(13)"
+    id: "https://oeis.org/A248866"
+    type: other
+    location: "https://oeis.org/A248866"
+    relationship: background
+    note: "OEIS database entry defining a(n), recording exact values a(3..13) (all 11 witnesses in a248866.txt independently verified against our definition) as of March 2015, and stating the two-integer repetition conjecture."
+    license: "unknown"
+    author_endorsement: not-contacted
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Proves exact lower bounds a(14) >= 6, a(16) >= 8, and a(20) >= 7 via
+    explicit finite witnesses in {0, ..., n-1}^2 and deduces the existence of
+    n >= 14 achieving min(2*Area) >= 7 (refuting a(n) in {5, 6} for all n >= 5).
+    Does NOT prove exact upper bounds (matching equalities a(n) = t) and does
+    NOT resolve the stronger asymptotic question of whether some threshold N_0
+    exists beyond which a(n) takes only two integer values.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["Gemini 4 (Antigravity)"]
+      framework: "Antigravity"
+      tool_setup: >-
+        Custom C++17 symmetry-reduced depth-first search (C_2 and C_4 orbit
+        enumeration in search/probe_sym_c4.cpp), independent Python exact-integer
+        verifiers (cross-product, Shoelace, integer Heron, Pick's theorem), and
+        Lean 4.35.0 kernel reflection (rfl on ordered triple loops; no native_decide).
+      cost:
+        wall_time: "< 1 second search runtime; ~2 hours total exploration and packaging"
+        spend_usd: "subscription-based"
+        hardware: "2-vCPU x86_64 Linux cloud VM (7.8 GiB RAM)"
+      prompting_notes: >-
+        Human author directed problem selection, verification standards, and
+        conjecture scope audits; AI agent wrote C++ search code, Python verifiers,
+        Lean 4 formalization, and documentation.
+  spend_usd: "subscription-based"
+  notes: >-
+    Every mathematical claim is mechanically checked independently of the AI
+    workflow by Lean 4's kernel (no Mathlib, no native_decide, no sorry outside
+    Challenge.lean) and two standalone zero-shared-code Python verifiers.
+
+fidelity:
+  divergences: >-
+    None known relative to the OEIS A248866 definition. Every point lies in
+    Fin n x Fin n = {0, ..., n-1}^2, injectivity enforces an n-element subset,
+    and twiceArea computes |(q.x - p.x)(r.y - p.y) - (r.x - p.x)(q.y - p.y)|.
+    Verified only as lower bounds (existence of configurations), not exact
+    maxima.
+
+review:
+  status: self-assessed
+  reviewers:
+    - "Yassir Essai"
+  notes: >-
+    Independent triple verification performed in Python (2x2 determinant,
+    Shoelace formula, exact integer Heron identity 16A^2 = 4a^2b^2 - (a^2+b^2-c^2)^2,
+    and Pick's theorem interior lattice point counting on minimal triangles),
+    calibrated against verbatim OEIS A248866 examples a(3)=4, a(6)=6, a(8)=6
+    and exact C_2 search on a(4)=9, a(6)=6, a(8)=6, a(10)=6, a(12)=6. Not yet
+    independently human peer-reviewed.
+
+alignment:
+  namespace: "HeilbronnA248866"
+  statements:
+    - source: "Original lower bound a(14) >= 6 for OEIS A248866"
+      lean: "HeilbronnA248866.lower_bound_14"
+      module: "Solution"
+      status: proved
+      note: "Lower bound via C_2-symmetric 14-point configuration."
+    - source: "Original lower bound a(16) >= 8 for OEIS A248866"
+      lean: "HeilbronnA248866.lower_bound_16"
+      module: "Solution"
+      status: proved
+      note: "Lower bound via C_4-symmetric projected 4-cube S_16."
+    - source: "Original lower bound a(20) >= 7 for OEIS A248866"
+      lean: "HeilbronnA248866.lower_bound_20"
+      module: "Solution"
+      status: proved
+      note: "Lower bound via D_4-symmetric 20-point configuration."
+    - source: "Refutation of narrow a(n) in {5, 6} (n >= 5) conjecture"
+      lean: "HeilbronnA248866.exceeds_six_above_13"
+      module: "Solution"
+      status: proved
+      note: "Immediate corollary of lower_bound_16; does not rule out eventual 2-value tails above n=16."
+
+acknowledgements: >-
+  Problem definition and prior exact values a(3..13) are due to Gordon Hamilton
+  and Hiroaki Yamanouchi on OEIS A248866. Continuous unit-square Heilbronn
+  reference bounds cited in documentation follow Mark Beyleveld (2006) and
+  Nathan Sudermann-Merx (2026). Formalization, search code, and verification
+  scripts were built with assistance from Gemini 4 (Antigravity).
