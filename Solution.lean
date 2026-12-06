@@ -6,7 +6,7 @@ public section
 # Proved Solution for OEIS A248866 Lower Bounds
 
 Self-contained, zero-Mathlib, pure-kernel proof of `lower_bound_14`,
-`lower_bound_16`, `lower_bound_20`, and `exceeds_six_above_13`.
+`lower_bound_16`, `lower_bound_20`, `lower_bound_32`, and `exceeds_six_above_13`.
 
 Every finite determinant check is executed by Lean's trusted kernel via
 ordinary reflection (`rfl` on bounded loops over strictly ordered pairs
@@ -182,6 +182,19 @@ private def witness20 : Array (Nat × Nat) := #[
   (6, 4), (15, 6), (13, 15), (4, 13)
 ]
 
+/-- 4-fold rotationally symmetric (`C₄`) 32-point witness in `{0, …, 31}²` with
+`min(2·Area) = 7`. -/
+private def witness32 : Array (Nat × Nat) := #[
+  (0, 6), (25, 0), (31, 25), (6, 31),
+  (0, 13), (18, 0), (31, 18), (13, 31),
+  (1, 2), (29, 1), (30, 29), (2, 30),
+  (3, 1), (30, 3), (28, 30), (1, 28),
+  (3, 10), (21, 3), (28, 21), (10, 28),
+  (4, 6), (25, 4), (27, 25), (6, 27),
+  (8, 2), (29, 8), (23, 29), (2, 23),
+  (12, 12), (19, 12), (19, 19), (12, 19)
+]
+
 /-- OEIS A248866 lower bound `a(14) ≥ 6` (minimum triangle area `3`). -/
 theorem lower_bound_14 :
     ∃ f : Fin 14 → Fin 14 × Fin 14, ValidGridConfig 14 f 6 :=
@@ -196,6 +209,11 @@ theorem lower_bound_16 :
 theorem lower_bound_20 :
     ∃ f : Fin 20 → Fin 20 × Fin 20, ValidGridConfig 20 f 7 :=
   valid_of_checks witness20 20 7 rfl rfl rfl
+
+/-- OEIS A248866 lower bound `a(32) ≥ 7` (minimum triangle area `7/2`). -/
+theorem lower_bound_32 :
+    ∃ f : Fin 32 → Fin 32 × Fin 32, ValidGridConfig 32 f 7 :=
+  valid_of_checks witness32 32 7 rfl rfl rfl
 
 /-- Explicit refutation of the narrow conjecture that `a(n) ∈ {5, 6}` for all
 `n ≥ 5`: there exists `n ≥ 14` with an `n`-point subset of `{0, …, n - 1}²`

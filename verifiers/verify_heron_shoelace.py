@@ -4,10 +4,10 @@
 Shares zero code with verify_cross.py. Cross-checks every triple with:
   1. Shoelace formula: |x1(y2-y3) + x2(y3-y1) + x3(y1-y2)|
   2. Exact integer Heron formula: 16*A^2 = 4*a^2*b^2 - (a^2 + b^2 - c^2)^2
-  3. Direct lattice-point Pick's theorem audit on minimal triangles (n=16)
+  3. Direct lattice-point Pick's theorem audit on minimal triangles (n=16, 32)
   4. Algebraic 4-cube zonotope identity for S_16
   5. Verbatim OEIS A248866 calibration examples (a(3)=4, a(6)=6, a(8)>=4, a(8)=6)
-  6. D_4 stabilizer symmetry orders and SHA-256 checksums
+  6. D_4 stabilizer symmetry orders and SHA-256 verification against witnesses/SHA256SUMS
 """
 import hashlib
 import itertools
@@ -141,17 +141,32 @@ def main():
     )
 
     print("\n=== 2. New Lower-Bound Witnesses ===")
+    checksums = {}
+    sums_path = ROOT / "witnesses" / "SHA256SUMS"
+    for raw in sums_path.read_text().splitlines():
+        line = raw.strip()
+        if not line:
+            continue
+        digest, relpath = line.split(None, 1)
+        checksums[relpath] = digest
+
     specs = [
         ("a(14) >= 6", ROOT / "witnesses" / "a248866_n14_t6.txt", 14, 6, False),
         ("a(16) >= 8", ROOT / "witnesses" / "a248866_n16_t8.txt", 16, 8, True),
         ("a(20) >= 7", ROOT / "witnesses" / "a248866_n20_t7.txt", 20, 7, False),
+        ("a(32) >= 7", ROOT / "witnesses" / "a248866_n32_t7.txt", 32, 7, True),
     ]
+    assert set(checksums.keys()) == {str(p.relative_to(ROOT)) for _, p, _, _, _ in specs}, (
+        "SHA256SUMS entries do not match audited witness list"
+    )
     for label, path, exp_n, exp_ma, do_picks in specs:
         n, pts = load_witness(path)
         assert n == exp_n
+        rel = str(path.relative_to(ROOT))
         sha = hashlib.sha256(path.read_bytes()).hexdigest()
+        assert sha == checksums[rel], f"SHA-256 mismatch for {rel}: {sha} != {checksums[rel]}"
         audit_config(label, n, pts, exp_ma, check_picks=do_picks)
-        print(f"     SHA-256 ({path.name}): {sha}")
+        print(f"     SHA-256 ({path.name}): {sha} [matches witnesses/SHA256SUMS]")
 
     print("\n=== 3. Algebraic 4-Cube Zonotope Identity for S_16 ===")
     _, pts16 = load_witness(ROOT / "witnesses" / "a248866_n16_t8.txt")

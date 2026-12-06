@@ -48,7 +48,10 @@ def load_file(path):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) == 2 and sys.argv[1] == "--selftest":
+    if len(sys.argv) != 2:
+        print(f"Usage: {sys.argv[0]} [--selftest | <witness_file>]", file=sys.stderr)
+        sys.exit(2)
+    if sys.argv[1] == "--selftest":
         ok3, a3, m3 = verify(3, [(0, 0), (2, 0), (0, 2)])
         assert ok3 and a3 == 4, m3
         ok4, a4, m4 = verify(4, [(0, 0), (3, 0), (0, 3), (3, 3)])

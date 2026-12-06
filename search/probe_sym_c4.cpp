@@ -1,6 +1,7 @@
 #include <algorithm>
 #include <array>
 #include <chrono>
+#include <climits>
 #include <cstdint>
 #include <fstream>
 #include <iostream>
@@ -15,7 +16,7 @@ static inline int area2(Pt a, Pt b, Pt c) {
 }
 
 int full_min_area2(const std::vector<Pt>& pts) {
-    int n = (int)pts.size(), ma = 1e9;
+    int n = (int)pts.size(), ma = INT_MAX;
     for (int i = 0; i < n; ++i)
         for (int j = i + 1; j < n; ++j)
             for (int k = j + 1; k < n; ++k)
@@ -94,7 +95,7 @@ struct ExactC2 {
     }
 };
 
-// Exact 90-degree rotational symmetry (C_4) DFS for n = 4*k!
+// Exact 90-degree rotational symmetry (C_4) DFS for n = 4*k
 struct ExactC4 {
     int n, k, T, M;
     std::vector<std::array<Pt, 4>> orb;
@@ -198,7 +199,7 @@ int main() {
     }
 
     std::cout << "\n=== ExactC2 on n=14,16,18 ===\n";
-    for (auto [n, T] : std::vector<std::pair<int,int>>{{16, 8}, {16, 9}, {16, 10}, {18, 7}, {18, 8}, {18, 9}}) {
+    for (auto [n, T] : std::vector<std::pair<int,int>>{{14, 6}, {14, 7}, {16, 8}, {16, 9}, {16, 10}, {18, 7}, {18, 8}, {18, 9}}) {
         auto t0 = std::chrono::steady_clock::now();
         ExactC2 ex(n, T, 4000000LL);
         std::vector<int> all(ex.M);
@@ -214,8 +215,8 @@ int main() {
         }
     }
 
-    std::cout << "\n=== ExactC4 on n=4,8,12,16,20,24,28 ===\n";
-    for (int n : {4, 8, 12, 16, 20, 24, 28}) {
+    std::cout << "\n=== ExactC4 on n=4,8,12,16,20,24,28,32 ===\n";
+    for (int n : {4, 8, 12, 16, 20, 24, 28, 32}) {
         int best = 0;
         int startT = (n >= 16) ? 7 : 1;
         for (int T = startT; T <= 15; ++T) {
@@ -236,9 +237,13 @@ int main() {
             } else {
                 std::cout << "[C4] n=" << n << " T=" << T << " -> "
                           << (ex.nodes >= ex.limit ? "LIMIT" : "EXHAUSTED")
-                          << " nodes=" << ex.nodes << " (" << dt << "s)  [best_C4=" << best << "]\n" << std::flush;
-                if (ex.nodes < ex.limit) break;
-                else break;
+                          << " nodes=" << ex.nodes << " (" << dt << "s)  ";
+                if (best == 0 && startT > 1) {
+                    std::cout << "[best_C4>=" << startT << ": none]\n" << std::flush;
+                } else {
+                    std::cout << "[best_C4=" << best << "]\n" << std::flush;
+                }
+                break;
             }
         }
     }

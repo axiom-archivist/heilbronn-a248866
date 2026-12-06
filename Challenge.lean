@@ -18,13 +18,15 @@ Known exact terms on OEIS A248866 (frozen since March 2015) are:
 (Gordon Hamilton and Hiroaki Yamanouchi, 2015), accompanied by the comment:
 *"It is conjectured that the sequence has an infinite repetition of only two integers."*
 
-This module advertises four existence lower bounds:
+This module advertises five existence lower bounds:
 - `lower_bound_14`: `a(14) ≥ 6` (minimum triangle area `3`).
 - `lower_bound_16`: `a(16) ≥ 8` (minimum triangle area `4`), realized by the
   4-fold rotationally symmetric (`C₄`) projected 4-cube
   `S₁₆ = (0, 1) + {0, 1}(5, -1) + {0, 1}(1, 5) + {0, 1}(9, 0) + {0, 1}(0, 9)`.
 - `lower_bound_20`: `a(20) ≥ 7` (minimum triangle area `7/2`), realized by a
   dihedrally symmetric (`D₄`) 20-point configuration.
+- `lower_bound_32`: `a(32) ≥ 7` (minimum triangle area `7/2`), realized by a
+  4-fold rotationally symmetric (`C₄`) 32-point configuration.
 - `exceeds_six_above_13`: explicit refutation of the narrow reading
   `a(n) ∈ {5, 6}` for all `n ≥ 5`.
 
@@ -68,6 +70,11 @@ theorem lower_bound_16 :
 /-- OEIS A248866 lower bound `a(20) ≥ 7` (minimum triangle area `7/2`). -/
 theorem lower_bound_20 :
     ∃ f : Fin 20 → Fin 20 × Fin 20, ValidGridConfig 20 f 7 := by
+  sorry
+
+/-- OEIS A248866 lower bound `a(32) ≥ 7` (minimum triangle area `7/2`). -/
+theorem lower_bound_32 :
+    ∃ f : Fin 32 → Fin 32 × Fin 32, ValidGridConfig 32 f 7 := by
   sorry
 
 /-- Explicit refutation of the narrow conjecture that `a(n) ∈ {5, 6}` for all

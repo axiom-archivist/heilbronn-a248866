@@ -6,13 +6,14 @@ project:
   description: >-
     Zero-Mathlib Lean 4 kernel-verified explicit lower bounds for OEIS A248866,
     the discrete Heilbronn triangle problem on the n x n integer lattice
-    {0, ..., n-1}^2: a(14) >= 6, a(16) >= 8, and a(20) >= 7 (where a(n) denotes
-    twice the maximal minimum triangle area among n distinct lattice points).
-    Prior OEIS terms stop at a(13), with a(3..13) = 4, 9, 6, 6, 5, 6, 5, 6, 6, 6, 6
-    (frozen since March 2015). In particular, a(16) >= 8 is realized by the
-    4-fold rotationally symmetric projected 4-cube
-    (0,1) + {0,1}(5,-1) + {0,1}(1,5) + {0,1}(9,0) + {0,1}(0,9) and refutes the
-    narrow reading a(n) in {5, 6} for all n >= 5 of the OEIS comment conjecture.
+    {0, ..., n-1}^2: a(14) >= 6, a(16) >= 8, a(20) >= 7, and a(32) >= 7 (where
+    a(n) denotes twice the maximal minimum triangle area among n distinct
+    lattice points). Prior OEIS terms stop at a(13), with
+    a(3..13) = 4, 9, 6, 6, 5, 6, 5, 6, 6, 6, 6 (unchanged since March 2015). In
+    particular, a(16) >= 8 is realized by the 4-fold rotationally symmetric
+    projected 4-cube (0,1) + {0,1}(5,-1) + {0,1}(1,5) + {0,1}(9,0) + {0,1}(0,9)
+    and refutes the narrow reading a(n) in {5, 6} for all n >= 5 of the OEIS
+    comment conjecture. Matching upper bounds remain open.
   authors:
     - "Yassir Essai"
   license: "MIT"
@@ -26,9 +27,13 @@ classification:
 sources:
   - title: >-
       Explicit symmetric lattice witnesses proving a(14) >= 6, a(16) >= 8,
-      and a(20) >= 7 for OEIS A248866
+      a(20) >= 7, and a(32) >= 7 for OEIS A248866
     type: original-proof
     relationship: other
+    note: >-
+      Original explicit finite witnesses extending the verified lower bounds
+      reported in OEIS A248866 beyond n = 13; priority outside the indexed
+      public sources checked in README.md is left open.
   - title: "OEIS A248866: Discrete Heilbronn Triangle Problem"
     authors:
       - "Gordon Hamilton"
@@ -39,7 +44,13 @@ sources:
     type: other
     location: "https://oeis.org/A248866"
     relationship: background
-    note: "OEIS database entry defining a(n), recording exact values a(3..13) (all 11 witnesses in a248866.txt independently verified against our definition) as of March 2015, and stating the two-integer repetition conjecture."
+    note: >-
+      OEIS database entry defining a(n), recording exact values a(3..13) as of
+      March 2015, and stating the two-integer repetition conjecture. All 11
+      witnesses in the official OEIS attachment a248866.txt were checked
+      offline in an earlier session against our exact definition (11/11 match),
+      while the four verbatim %e examples (a(3)=4, a(6)=6, non-optimal a(8)>=4,
+      and a(8)=6) are embedded directly in verifiers/verify_heron_shoelace.py.
     license: "unknown"
     author_endorsement: not-contacted
 
@@ -47,12 +58,12 @@ related_formalizations: []
 
 status:
   scope: >-
-    Proves exact lower bounds a(14) >= 6, a(16) >= 8, and a(20) >= 7 via
-    explicit finite witnesses in {0, ..., n-1}^2 and deduces the existence of
-    n >= 14 achieving min(2*Area) >= 7 (refuting a(n) in {5, 6} for all n >= 5).
-    Does NOT prove exact upper bounds (matching equalities a(n) = t) and does
-    NOT resolve the stronger asymptotic question of whether some threshold N_0
-    exists beyond which a(n) takes only two integer values.
+    Proves exact lower bounds a(14) >= 6, a(16) >= 8, a(20) >= 7, and
+    a(32) >= 7 via explicit finite witnesses in {0, ..., n-1}^2 and deduces the
+    existence of n >= 14 achieving min(2*Area) >= 7 (refuting a(n) in {5, 6}
+    for all n >= 5). Does NOT prove exact upper bounds (matching equalities
+    a(n) = t) and does NOT resolve the stronger asymptotic question of whether
+    some threshold N_0 exists beyond which a(n) takes only two integer values.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -68,7 +79,11 @@ automation:
         verifiers (cross-product, Shoelace, integer Heron, Pick's theorem), and
         Lean 4.35.0 kernel reflection (rfl on ordered triple loops; no native_decide).
       cost:
-        wall_time: "< 1 second search runtime; ~2 hours total exploration and packaging"
+        wall_time: >-
+          ~2.7 seconds for the reported n = 14, 16, 20, 32 witnesses and
+          symmetry upper bounds (~6.6 seconds for the full
+          search/probe_sym_c4.cpp sweep); ~2 hours total exploration and
+          packaging
         spend_usd: "subscription-based"
         hardware: "2-vCPU x86_64 Linux cloud VM (7.8 GiB RAM)"
       prompting_notes: >-
@@ -78,15 +93,16 @@ automation:
   spend_usd: "subscription-based"
   notes: >-
     Lean 4's kernel (no Mathlib, no native_decide, no sorry outside
-    Challenge.lean) verifies the four compared theorems
-    (HeilbronnA248866.lower_bound_14, lower_bound_16, lower_bound_20, and
-    exceeds_six_above_13), and the two standalone zero-shared-code Python
-    verifiers independently check the three explicit lower-bound witnesses
-    (n = 14, 16, 20) and OEIS calibration examples. The auxiliary
-    symmetry-restricted upper bounds reported in the README (C_2 for n = 14, 16
-    and C_4 for n = 20) come solely from the C++17 search
-    (search/probe_sym_c4.cpp) and are not verified by Lean or the Python
-    witness checkers.
+    Challenge.lean) verifies the five compared theorems
+    (HeilbronnA248866.lower_bound_14, lower_bound_16, lower_bound_20,
+    lower_bound_32, and exceeds_six_above_13), and the two standalone
+    zero-shared-code Python verifiers independently check the four explicit
+    lower-bound witnesses (n = 14, 16, 20, 32), their SHA-256 digests against
+    witnesses/SHA256SUMS, and the four embedded OEIS %e calibration examples.
+    The auxiliary symmetry-restricted upper bounds reported in the README (C_2
+    for n = 14, 16; C_4 for n = 20, 32; and absence of C_4 witnesses at T >= 7
+    for n = 24, 28) come solely from the C++17 search (search/probe_sym_c4.cpp)
+    and are not verified by Lean or the Python witness checkers.
 
 fidelity:
   divergences: >-
@@ -101,12 +117,15 @@ review:
   reviewers:
     - "Yassir Essai"
   notes: >-
-    Independent triple verification performed in Python (2x2 determinant,
-    Shoelace formula, exact integer Heron identity 16A^2 = 4a^2b^2 - (a^2+b^2-c^2)^2,
-    and Pick's theorem interior lattice point counting on minimal triangles),
-    calibrated against verbatim OEIS A248866 examples a(3)=4, a(6)=6, a(8)=6
-    and exact C_2 search on a(4)=9, a(6)=6, a(8)=6, a(10)=6, a(12)=6. Not yet
-    independently human peer-reviewed.
+    Independent Python verification performed by two zero-shared-code scripts
+    checking via 2x2 determinant, Shoelace form, exact integer Heron identity
+    16A^2 = 4a^2b^2 - (a^2+b^2-c^2)^2, and brute-force Pick's theorem interior
+    lattice point counting on minimal triangles for n = 16 and n = 32,
+    calibrated against the four verbatim OEIS A248866 %e examples (a(3)=4,
+    a(6)=6, non-optimal a(8)>=4, a(8)=6) embedded in verify_heron_shoelace.py
+    (with all 11 witnesses in a248866.txt also checked offline earlier, 11/11
+    match) and exact C_2 search on a(4)=9, a(6)=6, a(8)=6, a(10)=6, a(12)=6.
+    Not yet independently human peer-reviewed.
 
 alignment:
   namespace: "HeilbronnA248866"
@@ -126,6 +145,11 @@ alignment:
       module: "Solution"
       status: proved
       note: "Lower bound via D_4-symmetric 20-point configuration."
+    - source: "Original lower bound a(32) >= 7 for OEIS A248866"
+      lean: "HeilbronnA248866.lower_bound_32"
+      module: "Solution"
+      status: proved
+      note: "Lower bound via C_4-symmetric 32-point configuration."
     - source: "Refutation of narrow a(n) in {5, 6} (n >= 5) conjecture"
       lean: "HeilbronnA248866.exceeds_six_above_13"
       module: "Solution"
@@ -134,7 +158,9 @@ alignment:
 
 acknowledgements: >-
   Problem definition and prior exact values a(3..13) are due to Gordon Hamilton
-  and Hiroaki Yamanouchi on OEIS A248866. Continuous unit-square Heilbronn
-  reference bounds cited in documentation follow Mark Beyleveld (2006) and
-  Nathan Sudermann-Merx (2026). Formalization, search code, and verification
-  scripts were built with assistance from Gemini 4 (Antigravity).
+  and Hiroaki Yamanouchi on OEIS A248866. The n = 16 continuous unit-square
+  Heilbronn reference record (7/341) cited in documentation is due to Mark
+  Beyleveld (2006), originally archived at Erich Friedman's Packing Center and
+  compiled by Nathan Sudermann-Merx (arXiv:2603.11107, 2026). Formalization,
+  search code, and verification scripts were built with assistance from
+  Gemini 4 (Antigravity).

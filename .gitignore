@@ -6,3 +6,5 @@ __pycache__/
 *.ilean
 *.trace
 probe_sym_c4
+C2_n*.txt
+C4_n*.txt
