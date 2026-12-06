@@ -77,9 +77,16 @@ automation:
         Lean 4 formalization, and documentation.
   spend_usd: "subscription-based"
   notes: >-
-    Every mathematical claim is mechanically checked independently of the AI
-    workflow by Lean 4's kernel (no Mathlib, no native_decide, no sorry outside
-    Challenge.lean) and two standalone zero-shared-code Python verifiers.
+    Lean 4's kernel (no Mathlib, no native_decide, no sorry outside
+    Challenge.lean) verifies the four compared theorems
+    (HeilbronnA248866.lower_bound_14, lower_bound_16, lower_bound_20, and
+    exceeds_six_above_13), and the two standalone zero-shared-code Python
+    verifiers independently check the three explicit lower-bound witnesses
+    (n = 14, 16, 20) and OEIS calibration examples. The auxiliary
+    symmetry-restricted upper bounds reported in the README (C_2 for n = 14, 16
+    and C_4 for n = 20) come solely from the C++17 search
+    (search/probe_sym_c4.cpp) and are not verified by Lean or the Python
+    witness checkers.
 
 fidelity:
   divergences: >-

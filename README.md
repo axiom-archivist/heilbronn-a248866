@@ -24,7 +24,7 @@ accompanied by the OEIS comment: *"It is conjectured that the sequence has an in
 
 * **What is proved here:** `a(14) ≥ 6`, `a(16) ≥ 8`, and `a(20) ≥ 7`. In particular, `a(16) ≥ 8` and `a(20) ≥ 7` **refute the narrow reading** that `a(n) ∈ {5, 6}` for all `n ≥ 5`. In addition, exhaustive search in `search/probe_sym_c4.cpp` shows that within `C₂` (180° rotational) symmetry, `a(14) ≤ 6` (`79,365` nodes) and `a(16) ≤ 8` (`225,382` nodes), and within `C₄` (90° rotational) symmetry, `a(20) ≤ 7` (`4,036` nodes).
 * **What is *not* proved here:** Exact unrestricted equalities `a(n) = t` (asymmetric configurations could still achieve larger values), and the stronger asymptotic question of whether there exists some threshold `N₀` beyond which `a(n)` takes only two integer values.
-* **Literature & primary-source check (December 2026):** All 11 published witnesses `a(3..13)` in Hiroaki Yamanouchi's official OEIS attachment (`a248866.txt`) were independently checked against our exact definition (11/11 match). Searches across OEIS, arXiv, MathOverflow, Mathematics Stack Exchange, and GitHub found no prior published witness establishing `a(16) ≥ 8` or `a(20) ≥ 7` (while continuous Heilbronn bounds — Roth 1951, Komlós–Pintz–Szemerédi 1982, Beyleveld 2006, Cohen–Pohoata–Zakharov 2023, Sudermann-Merx 2026 — address the real unit square `[0, 1]²` rather than the integer lattice `{0, …, n - 1}²`). Unindexed private computations cannot be ruled out.
+* **Literature & primary-source check (December 2026):** All 11 published witnesses `a(3..13)` in Hiroaki Yamanouchi's official OEIS attachment (`a248866.txt`) were independently checked against our exact definition (11/11 match). Searches across OEIS, arXiv, MathOverflow, Mathematics Stack Exchange, and GitHub found no prior published witness beyond the March 2015 OEIS frontier (`n = 13`) establishing `a(14) ≥ 6`, `a(16) ≥ 8`, or `a(20) ≥ 7` (while continuous Heilbronn bounds — Roth 1951, Komlós–Pintz–Szemerédi 1982, Beyleveld 2006, Cohen–Pohoata–Zakharov 2023, Sudermann-Merx 2026 — address the real unit square `[0, 1]²` rather than the integer lattice `{0, …, n - 1}²`). Accordingly, we claim only to extend the range of verified lower bounds reported in the cited OEIS entry and leave priority outside those indexed sources open (unindexed private computations cannot be ruled out).
 
 ## Closed-Form Structure of the `n = 16` Witness
 
@@ -66,7 +66,7 @@ The repository follows the [Palomar Registry](https://palomar-registry.org/how-t
 
 * `Challenge.lean` — minimal auditable statement module (intentional `sorry` holes).
 * `Solution.lean` — complete proof module verified purely in Lean's kernel via reflection (`rfl` over strictly ordered pairs and triples).
-* `comparator.json` — Comparator contract listing all four compared theorems (`definition_names: []`; `twiceArea` and `ValidGridConfig` are verified transitively through the theorem types).
+* `comparator.json` — Comparator contract selecting the four theorems `HeilbronnA248866.lower_bound_14`, `HeilbronnA248866.lower_bound_16`, `HeilbronnA248866.lower_bound_20`, and `HeilbronnA248866.exceeds_six_above_13` (`definition_names: []`; `twiceArea` and `ValidGridConfig` are verified transitively through the theorem types, with `enable_nanoda: true`).
 * `formalization.yaml` — `v0.4` structured provenance and AI-disclosure metadata.
 
 ### 2. Dual Independent Python Verifiers
